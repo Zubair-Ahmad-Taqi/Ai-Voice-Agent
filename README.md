@@ -73,9 +73,9 @@ Edit `.env` — set your OpenAI key (LiveKit dev defaults are pre-filled):
 
 ```env
 LIVEKIT_URL=ws://localhost:7880
-LIVEKIT_API_KEY=devkey
-LIVEKIT_API_SECRET=secret
-OPENAI_API_KEY=sk-your-key-here
+LIVEKIT_API_KEY=your-api-key
+LIVEKIT_API_SECRET=your-api-secret
+OPENAI_API_KEY=sk-your-openai-key-here
 ```
 
 ### 3. Start LiveKit Server (Terminal 1)
