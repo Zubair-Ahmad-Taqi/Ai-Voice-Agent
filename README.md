@@ -173,11 +173,45 @@ The system prompt is dynamically generated with appointment context (patient nam
 
 ## Extending
 
-- **PSTN calls:** Add a Twilio SIP trunk to LiveKit for real outbound phone calls (no code changes needed — LiveKit handles SIP natively)
+- **PSTN calls:** Add a SIP trunk to LiveKit for real outbound phone calls (no code changes needed — LiveKit handles SIP natively)
 - **New scenarios:** Modify `prompts.py` and the `@function_tool` methods in `agent.py`
 - **Persistence:** Log tool call results to a database
 - **Multiple voices:** Change `voice` parameter in `RealtimeModel` (`alloy`, `echo`, `shimmer`, `coral`, etc.)
 - **Analytics:** LiveKit provides room/participant metrics out of the box
+
+## Outbound Phone Calls (SIP/PSTN)
+
+To enable real outbound phone calls via a SIP trunk (e.g., Twilio), use the LiveKit CLI (`lk`):
+
+### 1. Create a SIP Dispatch Rule
+
+```bash
+lk sip dispatch create \
+  --url wss://your-livekit-server.example.com \
+  --api-key YOUR_API_KEY \
+  --api-secret YOUR_API_SECRET \
+  dispatch-rule.json
+```
+
+### 2. List Active Dispatch Rules
+
+```bash
+lk sip dispatch list \
+  --url wss://your-livekit-server.example.com \
+  --api-key YOUR_API_KEY \
+  --api-secret YOUR_API_SECRET
+```
+
+### 3. Delete a Dispatch Rule
+
+```bash
+lk sip dispatch delete SDR_XXXXXXXXXXXXXX \
+  --url wss://your-livekit-server.example.com \
+  --api-key YOUR_API_KEY \
+  --api-secret YOUR_API_SECRET
+```
+
+> **Note:** Twilio account registration was unavailable during development, so the demo uses browser-based WebRTC. The architecture is fully telephony-ready — adding PSTN requires only a SIP trunk configuration, zero code changes.
 
 ## Console Mode (Alternative)
 
